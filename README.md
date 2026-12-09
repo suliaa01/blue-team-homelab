@@ -213,4 +213,4 @@ flowchart TB
 
 I'm Ahmed Sulieman, a security analyst with more than four years in SOC, MDR, and incident response work. I hold CompTIA CySA+, Security+, and Blue Team Level 1, and I'm starting a Master of Science in Cyber Defense at Dakota State University in January 2027.
 
-[LinkedIn]([https://www.linkedin.com/in/ahmed-sulieman/]
+[LinkedIn](https://www.linkedin.com/in/ahmed-sulieman/)

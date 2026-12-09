@@ -1,0 +1,34 @@
+digraph L1 {
+  graph [rankdir=TB, splines=ortho, nodesep=0.6, ranksep=1.0, fontname="Helvetica", fontsize=11, bgcolor="white", pad=0.4,
+         label=<<table border="0" cellpadding="2"><tr><td><b>Homelab: Layer 1 physical topology</b></td></tr><tr><td><font point-size="9">v1.0 | Dec 2026 | Interface and port details sanitized</font></td></tr></table>>, labelloc=t];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, fillcolor="#F4F6F8", color="#5F6B7A", penwidth=1.2];
+  edge  [arrowhead=none, color="#3A4654", penwidth=1.6, fontname="Helvetica", fontsize=9, fontcolor="#3A4654"];
+
+  internet [label="Internet", shape=ellipse, fillcolor="#FDECEC", color="#B03A3A"];
+  isp      [label=<<b>ISP modem / ONT</b>>];
+  pf       [label=<<b>pfSense Plus</b><br/><font point-size="9">Router / firewall</font>>, fillcolor="#E8EEF9", color="#2F5BA8", penwidth=1.6];
+  sw       [label=<<b>UniFi managed switch</b><br/><font point-size="9">Layer 2, 802.1Q</font>>, fillcolor="#E8EEF9", color="#2F5BA8"];
+  ap       [label=<<b>UniFi access point</b>>];
+  pve      [label=<<b>Proxmox VE host</b><br/><font point-size="9">Hypervisor</font>>];
+  nas      [label=<<b>Unraid NAS</b><br/><font point-size="9">Storage + apps</font>>];
+  lan      [label=<<b>Wired LAN devices</b>>];
+
+  internet -> isp;
+  isp -> pf   [xlabel="WAN"];
+  pf  -> sw   [xlabel="igc0 | trunk\nLAN untagged\nVLAN 10, 20 tagged", penwidth=4];
+  sw  -> ap   [xlabel="trunk", penwidth=4];
+  sw  -> pve  [xlabel="VLAN 20"];
+  sw  -> nas  [xlabel="VLAN 20"];
+  sw  -> lan  [xlabel="untagged"];
+
+  {rank=same; ap; pve; nas; lan;}
+
+  legend [shape=plaintext, style="", label=<
+    <table border="1" cellborder="0" cellspacing="2" cellpadding="3" color="#5F6B7A">
+      <tr><td colspan="2"><b>Legend</b></td></tr>
+      <tr><td align="left">Thick line</td><td align="left">802.1Q trunk (multiple VLANs)</td></tr>
+      <tr><td align="left">Thin line</td><td align="left">Access link or uplink</td></tr>
+      <tr><td align="left">Blue node</td><td align="left">Network infrastructure</td></tr>
+    </table>>];
+  lan -> legend [style=invis];
+}

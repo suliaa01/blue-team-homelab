@@ -1,0 +1,66 @@
+digraph L3 {
+  graph [rankdir=TB, compound=true, nodesep=0.5, ranksep=0.75, fontname="Helvetica", fontsize=11, bgcolor="white", pad=0.4, newrank=true,
+         label=<<table border="0" cellpadding="2"><tr><td><b>Homelab: Layer 3 logical topology and trust zones</b></td></tr><tr><td><font point-size="9">v1.0 | Dec 2026 | Subnets shown as placeholders</font></td></tr></table>>, labelloc=t];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, fillcolor="white", color="#5F6B7A", penwidth=1.1];
+  edge  [color="#3A4654", penwidth=1.4, fontname="Helvetica", fontsize=9, fontcolor="#3A4654", arrowsize=0.7];
+
+  subgraph cluster_untrusted {
+    label=<<b>Untrusted</b>>; style="rounded,filled"; fillcolor="#FDECEC"; color="#B03A3A";
+    admin    [label=<<b>Admin devices</b><br/><font point-size="9">remote</font>>];
+    internet [label="Internet", shape=ellipse];
+    family   [label=<<b>Family devices</b><br/><font point-size="9">remote</font>>];
+    {rank=same; admin; internet; family;}
+  }
+
+  pf [label=<<b>pfSense Plus</b><br/><font point-size="9">Gateway for every segment<br/>Firewall | DHCP | WireGuard<br/>pfBlockerNG | Suricata IDS</font>>, fillcolor="#E8EEF9", color="#2F5BA8", penwidth=1.8];
+
+  subgraph cluster_lan {
+    label=<<b>LAN | untagged</b><br/><font point-size="9">&lt;lan-subnet&gt;/24 | Trusted</font>>; style="rounded,filled"; fillcolor="#EAF6EC"; color="#2E7D32";
+    lanhosts [label=<<b>Personal devices</b>>];
+  }
+
+  subgraph cluster_guest {
+    label=<<b>Guest | VLAN 10</b><br/><font point-size="9">&lt;guest-subnet&gt;/24 | Internet only</font>>; style="rounded,filled"; fillcolor="#FFF4E0"; color="#B26A00";
+    guesthosts [label=<<b>Guest devices</b>>];
+  }
+
+  subgraph cluster_lab {
+    label=<<b>Homelab | VLAN 20</b><br/><font point-size="9">&lt;homelab-subnet&gt;/24 | Restricted</font>>; style="rounded,filled"; fillcolor="#EAF1FB"; color="#2F5BA8";
+    subgraph cluster_pve {
+      label=<<b>Proxmox VE</b>>; style="rounded,filled"; fillcolor="white"; color="#5F6B7A";
+      dns   [label=<<b>Pi-hole + Unbound</b><br/><font point-size="9">VM | DNS for all segments</font>>];
+      dash  [label=<<b>Homepage</b><br/><font point-size="9">Docker | dashboard</font>>];
+      wazuh [label=<<b>Wazuh</b><br/><font point-size="9">SIEM</font>>];
+    }
+    subgraph cluster_nas {
+      label=<<b>Unraid NAS</b>>; style="rounded,filled"; fillcolor="white"; color="#5F6B7A";
+      media  [label=<<b>Media server</b>>];
+      immich [label=<<b>Immich</b><br/><font point-size="9">photos</font>>];
+      ts     [label=<<b>Tailscale</b><br/><font point-size="9">family access node</font>>];
+    }
+  }
+
+  internet -> pf [label=" WAN", arrowhead=none, penwidth=2];
+  admin  -> pf  [label=" WireGuard\n &lt;wg-subnet&gt;/24", style=dashed, color="#6A3FB5", fontcolor="#6A3FB5"];
+  family -> ts  [label=" Tailscale\n media + Immich only", style=dashed, color="#6A3FB5", fontcolor="#6A3FB5"];
+
+  pf -> lanhosts   [lhead=cluster_lan, arrowhead=none];
+  pf -> guesthosts [lhead=cluster_guest, arrowhead=none];
+  pf -> dns        [lhead=cluster_lab, arrowhead=none];
+
+  {rank=same; lanhosts; guesthosts; dns; dash; wazuh; ts; media; immich;}
+  dns -> dash -> wazuh [style=invis];
+  ts -> media -> immich [style=invis];
+
+  legend [shape=plaintext, style="", label=<
+    <table border="1" cellborder="0" cellspacing="2" cellpadding="3" color="#5F6B7A">
+      <tr><td colspan="2"><b>Legend</b></td></tr>
+      <tr><td align="left">Solid line</td><td align="left">Routed link through pfSense</td></tr>
+      <tr><td align="left"><font color="#6A3FB5">Dashed line</font></td><td align="left">VPN tunnel</td></tr>
+      <tr><td align="left" bgcolor="#EAF6EC">Green zone</td><td align="left">Trusted</td></tr>
+      <tr><td align="left" bgcolor="#EAF1FB">Blue zone</td><td align="left">Restricted lab</td></tr>
+      <tr><td align="left" bgcolor="#FFF4E0">Amber zone</td><td align="left">Internet only</td></tr>
+      <tr><td align="left" bgcolor="#FDECEC">Red zone</td><td align="left">Untrusted</td></tr>
+    </table>>];
+  {rank=sink; legend;}
+}

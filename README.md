@@ -198,6 +198,14 @@ flowchart TB
 - [ ] Isolated attack VLAN for the Kali VM
 - [ ] MFA on every admin interface
 
+## Detection tests
+
+Each test is documented with the attack, what fired, the investigation, and what I learned.
+
+| # | Detection | ATT&CK | Result |
+|---|-----------|--------|--------|
+| 01 | [SSH brute force](detections/01-ssh-brute-force.md) | T1110 | Detected, threshold gap found |
+
 ## Skills this lab covers
 
 | Area | What I practice here |

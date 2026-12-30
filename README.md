@@ -21,6 +21,7 @@ I document it the way I'd document a production environment. Real IP addresses, 
 - Network-wide DNS filtering with Pi-hole, Unbound, and pfBlockerNG
 - Wazuh SIEM and Suricata IDS used as a detection test range: trigger, detect, investigate, tune
 - Physical and logical network diagrams maintained as code
+- Documented detection tests with evidence, starting with [SSH brute force](detections/01-ssh-brute-force.md)
 - Roadmap includes an Active Directory attack and defense lab, cloud detection on AWS, and infrastructure as code
 
 ## Contents
@@ -32,6 +33,7 @@ I document it the way I'd document a production environment. Real IP addresses, 
 - [DNS filtering](#dns-filtering)
 - [Security monitoring](#security-monitoring)
 - [Roadmap](#roadmap)
+- [Detection tests](#detection-tests)
 - [Skills this lab covers](#skills-this-lab-covers)
 - [About me](#about-me)
 
@@ -147,7 +149,7 @@ flowchart LR
 | Suricata | pfSense | Network traffic between segments and to the internet |
 | Wazuh | Proxmox | Host logs, file integrity, authentication events, alerts |
 
-Examples of what I test: port scans between VLANs, repeated failed SSH logins, and requests to domains on a blocklist. Each exercise is mapped to a MITRE ATT&CK technique and written up when it's done.
+Examples of what I test: port scans between VLANs, repeated failed SSH logins, and requests to domains on a blocklist. Each exercise is mapped to a MITRE ATT&CK technique and written up when it's done. See [Detection tests](#detection-tests).
 
 ## Roadmap
 

@@ -207,6 +207,7 @@ Each test is documented with the attack, what fired, the investigation, and what
 | # | Detection | ATT&CK | Result |
 |---|-----------|--------|--------|
 | 01 | [SSH brute force](detections/01-ssh-brute-force.md) | T1110 | Detected, threshold gap found |
+| Case 01 | [SSH password guessing, full report](cases/case-01-ssh-password-guessing.md) | T1110 | Detected, alert history gap fixed |
 
 ## Skills this lab covers
 
